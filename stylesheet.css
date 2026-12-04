@@ -573,6 +573,11 @@ img[alt="profile photo"] {
 
 .pub-meta {
   flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .pub-badge {
@@ -599,6 +604,21 @@ img[alt="profile photo"] {
   background: rgba(255, 255, 255, 0.08);
   color: var(--muted);
   border: 1px solid var(--border);
+}
+
+/* "Project Lead" role marker — warm tint so it reads as an attribution, not a venue. */
+.pub-badge--lead {
+  background: rgba(255, 100, 50, 0.15);
+  border-color: rgba(255, 100, 50, 0.5);
+  color: #ff9060;
+}
+
+@media (prefers-color-scheme: light) {
+  .pub-badge--lead {
+    background: rgba(214, 78, 25, 0.10);
+    border-color: rgba(214, 78, 25, 0.38);
+    color: #b8451a;
+  }
 }
 
 .pub-authors {
@@ -848,6 +868,79 @@ img[alt="profile photo"] {
   font-size: 22px;
   line-height: 1;
   vertical-align: middle;
+}
+
+/* ========== Conference venue icons ==========
+   One small square glyph per venue, each in that venue's own brand colour, sitting
+   inside the venue badge. Pure Font Awesome + CSS: no external image request, and
+   sharp at any DPI. */
+.venue-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-right: 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  vertical-align: middle;
+}
+
+/* AAAI — deep conference blue, cogs for "artificial intelligence" */
+.venue-icon--aaai {
+  background: linear-gradient(135deg, #2a6fd0, #123f7d);
+}
+
+/* KDD / ACM SIGKDD — steel blue, database for data mining */
+.venue-icon--kdd {
+  background: linear-gradient(135deg, #2b83b5, #0d4460);
+}
+
+/* SIGIR — purple, magnifier for information retrieval */
+.venue-icon--sigir {
+  background: linear-gradient(135deg, #9a4bc2, #522275);
+  font-size: 11px;
+}
+
+/* ICLR — green, flask for representation learning */
+.venue-icon--iclr {
+  background: linear-gradient(135deg, #17a184, #0b6350);
+}
+
+/* CIKM — amber, sitemap for knowledge management */
+.venue-icon--cikm {
+  background: linear-gradient(135deg, #cf7128, #874213);
+}
+
+/* arXiv — maroon, document */
+.venue-icon--arxiv {
+  background: linear-gradient(135deg, #c62a2a, #851616);
+  font-size: 11px;
+}
+
+@media (prefers-color-scheme: light) {
+  .venue-icon {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+  }
+}
+
+/* Publication cards are denser than the News list, so the glyph shrinks there. */
+.pub-meta .venue-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-right: 6px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.pub-meta .venue-icon--sigir,
+.pub-meta .venue-icon--arxiv {
+  font-size: 9px;
 }
 
 /* Preserve the team's full wordmark and its white background in both themes. */
